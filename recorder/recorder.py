@@ -2,6 +2,7 @@
 
 import threading
 import datetime
+import ctypes
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
 from pathlib import Path
@@ -17,6 +18,25 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 SAVE_DIR = SCRIPT_DIR / "recordings"
 NATIVE_RATE = 48000
 OUTPUT_RATE = 16000
+RPC_E_CHANGED_MODE = 0x80010106
+
+
+def _co_initialize_for_thread():
+    if not hasattr(ctypes, "windll"):
+        return False
+
+    hr = ctypes.windll.ole32.CoInitialize(None)
+    code = hr & 0xFFFFFFFF
+    if code in (0, 1):  # S_OK or S_FALSE
+        return True
+    if code == RPC_E_CHANGED_MODE:
+        return False
+    raise OSError(f"CoInitialize failed: 0x{code:08X}")
+
+
+def _co_uninitialize_for_thread():
+    if hasattr(ctypes, "windll"):
+        ctypes.windll.ole32.CoUninitialize()
 
 
 class AudioRecorder:
@@ -40,7 +60,9 @@ class AudioRecorder:
         self.thread.start()
 
     def _record(self, speaker):
+        com_initialized = False
         try:
+            com_initialized = _co_initialize_for_thread()
             loopbacks = sc.all_microphones(include_loopback=True)
             mic = None
             for m in loopbacks:
@@ -55,6 +77,9 @@ class AudioRecorder:
                     self.frames.append(data)
         except Exception as e:
             self.error = str(e)
+        finally:
+            if com_initialized:
+                _co_uninitialize_for_thread()
 
     def stop(self):
         self.recording = False
