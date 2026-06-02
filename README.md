@@ -1,6 +1,6 @@
 # Tools Hub
 
-Windows용 개인 도구 모음입니다. 기존 4개 도구를 하나의 탭 기반 앱으로 통합했습니다.
+Windows용 개인 도구 모음입니다. 여러 도구를 하나의 탭 기반 앱으로 통합했습니다.
 
 ## 포함된 도구
 
@@ -8,6 +8,7 @@ Windows용 개인 도구 모음입니다. 기존 4개 도구를 하나의 탭 �
 - PDF 텍스트 변환기
 - 강의 녹음 변환기
 - 시스템 오디오 녹음기 + Whisper STT
+- 이미지 OCR
 
 ## 실행
 
@@ -25,6 +26,7 @@ python downloader/main.py
 python ptt/pdf_to_text.py
 python lecture-transcriber/gui.py
 python recorder/recorder.py
+python image-ocr/image_ocr.py
 ```
 
 ## 빌드
@@ -52,12 +54,13 @@ downloader/                YouTube 다운로더
 ptt/                       PDF 텍스트 변환기
 lecture-transcriber/       강의 녹음 변환기
 recorder/                  시스템 오디오 녹음기
+image-ocr/                 이미지 OCR
 ```
 
 ## 검증
 
 ```powershell
 python integrated_app.py --smoke-test
-python -m compileall -q integrated_app.py downloader ptt lecture-transcriber recorder
+python -m compileall -q integrated_app.py downloader ptt lecture-transcriber recorder image-ocr
 python -m pip check
 ```

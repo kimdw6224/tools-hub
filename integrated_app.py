@@ -14,7 +14,7 @@ except ImportError:
 
 
 BASE_DIR = Path(__file__).resolve().parent
-for subdir in ("downloader", "ptt", "lecture-transcriber", "recorder"):
+for subdir in ("downloader", "ptt", "lecture-transcriber", "recorder", "image-ocr"):
     path = BASE_DIR / subdir
     if path.exists():
         sys.path.insert(0, str(path))
@@ -48,7 +48,7 @@ class ToolsHub:
         ttk.Label(header, text="통합 도구", font=("맑은 고딕", 16, "bold")).pack(side="left")
         ttk.Label(
             header,
-            text="다운로더 · PDF 텍스트 변환 · 강의 녹음 변환 · 시스템 오디오 녹음",
+            text="다운로더 · PDF 텍스트 변환 · 강의 녹음 변환 · 시스템 오디오 녹음 · 이미지 OCR",
             foreground="gray",
         ).pack(side="left", padx=(12, 0))
 
@@ -60,6 +60,7 @@ class ToolsHub:
             "pdf": self._create_tab("PDF 텍스트 변환"),
             "lecture": self._create_tab("강의 녹음 변환"),
             "recorder": self._create_tab("시스템 오디오 녹음"),
+            "image_ocr": self._create_tab("이미지 OCR"),
         }
         self.notebook.bind("<<NotebookTabChanged>>", lambda _event: self._load_current_tab())
 
@@ -92,6 +93,8 @@ class ToolsHub:
                 self._load_lecture_transcriber(tab)
             elif key == "recorder":
                 self._load_recorder(tab)
+            elif key == "image_ocr":
+                self._load_image_ocr(tab)
         except Exception as exc:
             self._show_load_error(tab, exc)
 
@@ -119,6 +122,12 @@ class ToolsHub:
 
         app = RecorderApp(tab)
         self._apps["recorder"] = app
+
+    def _load_image_ocr(self, tab):
+        from image_ocr import ImageOCRApp
+
+        app = ImageOCRApp(tab)
+        self._apps["image_ocr"] = app
 
     def _show_load_error(self, tab, exc):
         frame = ttk.Frame(tab, padding=16)
