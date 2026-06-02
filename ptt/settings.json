@@ -1,0 +1,18 @@
+{
+  "use_ocr": true,
+  "force_ocr": false,
+  "use_gpu": true,
+  "output_dir": "",
+  "output_format": "md",
+  "notify_on_complete": true,
+  "page_range_enabled": false,
+  "page_start": "1",
+  "page_end": "",
+  "merge_output": false,
+  "ocr_langs": [
+    "ko",
+    "en"
+  ],
+  "ocr_confidence_filter": false,
+  "ocr_confidence_threshold": 0.3
+}

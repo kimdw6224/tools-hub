@@ -1,0 +1,40 @@
+# Build artifacts
+build/
+dist/
+*.spec.bak
+
+# Executables and shortcuts
+*.exe
+*.lnk
+*.dll
+*.pyd
+*.pkg
+*.pyz
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Runtime outputs
+recordings/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.txt.tmp
+
+# Tool folders without source in this workspace
+auto-shutdown/
+
+# Local environments
+.venv/
+venv/
+env/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
