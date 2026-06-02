@@ -79,8 +79,14 @@ class ImageOCRApp:
         self.root.after(100, self._refresh_preview)
 
     def _bind_shortcuts(self):
-        self.root.bind_all("<Control-v>", lambda _event: self.paste_from_clipboard())
-        self.root.bind_all("<Control-V>", lambda _event: self.paste_from_clipboard())
+        self.root.bind_all("<Control-v>", self._handle_paste_shortcut)
+        self.root.bind_all("<Control-V>", self._handle_paste_shortcut)
+
+    def _handle_paste_shortcut(self, event):
+        if str(event.widget).startswith(str(self.root)):
+            self.paste_from_clipboard()
+            return "break"
+        return None
 
     def open_image(self):
         filetypes = [
