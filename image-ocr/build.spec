@@ -1,5 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 from PyInstaller.utils.hooks import collect_data_files
+
+base_dir = os.path.abspath(os.path.join(SPECPATH, ".."))
 
 
 datas = collect_data_files("easyocr")
@@ -38,4 +41,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    manifest=os.path.join(base_dir, "high_dpi.manifest"),
 )

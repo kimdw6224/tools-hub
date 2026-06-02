@@ -1,9 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
+
+base_dir = os.path.abspath(os.path.join(SPECPATH, ".."))
 
 
 a = Analysis(
     ['main.py'],
-    pathex=[],
+    pathex=[base_dir],
     binaries=[],
     datas=[],
     hiddenimports=[],
@@ -35,4 +38,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    manifest=os.path.join(base_dir, 'high_dpi.manifest'),
 )

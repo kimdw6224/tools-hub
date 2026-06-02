@@ -2,6 +2,7 @@
 import os
 import sys
 
+base_dir = os.path.abspath(os.path.join(SPECPATH, ".."))
 site_packages = os.path.join(
     os.path.dirname(os.__file__), '..', 'Lib', 'site-packages'
 )
@@ -55,6 +56,7 @@ exe = EXE(
     upx=False,
     console=False,          # 터미널 창 안 뜨게
     icon=None,
+    manifest=os.path.join(base_dir, 'high_dpi.manifest'),
 )
 
 coll = COLLECT(

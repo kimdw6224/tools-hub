@@ -84,6 +84,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    manifest=os.path.join(base_dir, "high_dpi.manifest"),
 )
 
 coll = COLLECT(

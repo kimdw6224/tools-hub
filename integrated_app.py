@@ -1,6 +1,11 @@
 import sys
 import traceback
 from pathlib import Path
+
+from dpi_awareness import enable_high_dpi_awareness
+
+enable_high_dpi_awareness()
+
 import tkinter as tk
 from tkinter import ttk
 
