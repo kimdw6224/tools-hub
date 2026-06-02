@@ -91,8 +91,11 @@ class TranscriberApp:
         self.tree.pack(side="left", fill="x", expand=True, padx=(8, 0), pady=8)
         scrollbar.pack(side="left", fill="y", padx=(0, 8), pady=8)
 
-        self.tree.drop_target_register(tkinterdnd2.DND_FILES)
-        self.tree.dnd_bind("<<Drop>>", self._on_drop)
+        try:
+            self.tree.drop_target_register(tkinterdnd2.DND_FILES)
+            self.tree.dnd_bind("<<Drop>>", self._on_drop)
+        except tk.TclError:
+            pass
 
         btn_frame = ttk.Frame(self.root)
         btn_frame.pack(fill="x", padx=12, pady=(0, 4))
@@ -287,6 +290,7 @@ class TranscriberApp:
         pending = [(iid, self.tree.set(iid, "file")) for iid in pending_iids]
         model_size = self._model_keys[self._model_combo.current()]
         options = {
+            "output_dir": self._out_dir.get().strip(),
             "condition_on_previous_text": self._condition_on_prev.get(),
             "no_speech_threshold": self._no_speech_threshold.get(),
             "compression_ratio_threshold": self._compression_ratio_threshold.get(),
@@ -358,7 +362,7 @@ class TranscriberApp:
                 )
 
                 # 출력 경로 결정
-                out_dir = self._out_dir.get().strip()
+                out_dir = options["output_dir"]
                 if out_dir:
                     out_path = Path(out_dir) / Path(path).with_suffix(".txt").name
                 else:

@@ -67,6 +67,7 @@ class ImageOCRApp:
             foreground="gray",
         )
         self.image_label.grid(row=0, column=0, sticky="nsew", padx=8, pady=8)
+        self.image_label.bind("<Configure>", lambda _event: self._refresh_preview())
 
         result_frame = ttk.LabelFrame(outer, text="결과 텍스트")
         result_frame.grid(row=1, column=1, sticky="nsew", padx=(6, 0))

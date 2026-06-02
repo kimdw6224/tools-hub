@@ -171,8 +171,11 @@ class PDFConverterApp:
         vsb.pack(side="left", fill="y", pady=5)
 
         if DND_AVAILABLE:
-            self.tree.drop_target_register(DND_FILES)
-            self.tree.dnd_bind("<<Drop>>", self._on_drop)
+            try:
+                self.tree.drop_target_register(DND_FILES)
+                self.tree.dnd_bind("<<Drop>>", self._on_drop)
+            except tk.TclError:
+                pass
 
         frame_qbtn = ttk.Frame(frame_queue)
         frame_qbtn.pack(side="left", fill="y", padx=5, pady=5)
