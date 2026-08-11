@@ -1,6 +1,0 @@
-PyMuPDF
-easyocr
-Pillow
-numpy
-tkinterdnd2
-torch

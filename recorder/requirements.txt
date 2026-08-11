@@ -1,5 +1,0 @@
-soundcard
-soundfile
-numpy
-scipy
-openai-whisper

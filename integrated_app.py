@@ -48,23 +48,14 @@ class ToolsHub:
         except tk.TclError:
             pass
 
-        header = ttk.Frame(self.root)
-        header.pack(fill="x", padx=12, pady=(10, 4))
-        ttk.Label(header, text="통합 도구", font=("맑은 고딕", 16, "bold")).pack(side="left")
-        ttk.Label(
-            header,
-            text="다운로더 · PDF 텍스트 변환 · 강의 녹음 변환 · 시스템 오디오 녹음 · 이미지 OCR",
-            foreground="gray",
-        ).pack(side="left", padx=(12, 0))
-
         self.notebook = ttk.Notebook(self.root)
-        self.notebook.pack(fill="both", expand=True, padx=12, pady=(4, 12))
+        self.notebook.pack(fill="both", expand=True, padx=8, pady=8)
 
         self.tabs = {
-            "downloader": self._create_tab("YouTube 다운로더"),
-            "pdf": self._create_tab("PDF 텍스트 변환"),
-            "lecture": self._create_tab("강의 녹음 변환"),
-            "recorder": self._create_tab("시스템 오디오 녹음"),
+            "downloader": self._create_tab("YouTube"),
+            "pdf": self._create_tab("PDF 변환"),
+            "lecture": self._create_tab("강의 변환"),
+            "recorder": self._create_tab("녹음"),
             "image_ocr": self._create_tab("이미지 OCR"),
         }
         self.notebook.bind("<<NotebookTabChanged>>", lambda _event: self._load_current_tab())

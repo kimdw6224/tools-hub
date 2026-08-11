@@ -19,16 +19,6 @@ pip install -r requirements.txt
 python integrated_app.py
 ```
 
-개별 도구도 기존 진입점으로 실행할 수 있습니다.
-
-```powershell
-python downloader/main.py
-python ptt/pdf_to_text.py
-python lecture-transcriber/gui.py
-python recorder/recorder.py
-python image-ocr/image_ocr.py
-```
-
 ## 빌드
 
 PyInstaller로 통합 앱 번들을 생성합니다.
@@ -50,11 +40,11 @@ python build_integrated.py
 integrated_app.py          통합 앱 진입점
 Tools_Hub.spec             통합 앱 PyInstaller 설정
 build_integrated.py        통합 앱 빌드 스크립트
-downloader/                YouTube 다운로더
-ptt/                       PDF 텍스트 변환기
-lecture-transcriber/       강의 녹음 변환기
-recorder/                  시스템 오디오 녹음기
-image-ocr/                 이미지 OCR
+downloader/                YouTube 다운로더 모듈
+ptt/                       PDF 텍스트 변환 모듈
+lecture-transcriber/       강의 녹음 변환 모듈
+recorder/                  시스템 오디오 녹음 모듈
+image-ocr/                 이미지 OCR 모듈
 ```
 
 ## 검증
