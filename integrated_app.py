@@ -32,7 +32,8 @@ class ToolsHub:
         self.root.geometry("1100x820")
         self.root.minsize(900, 680)
 
-        ctk.set_appearance_mode("dark")
+        # 다운로더 탭(customtkinter)을 나머지 ttk 탭들과 같은 밝은 톤으로 통일
+        ctk.set_appearance_mode("light")
         ctk.set_default_color_theme("blue")
 
         self._loaded = {}
@@ -47,6 +48,10 @@ class ToolsHub:
             style.theme_use("clam")
         except tk.TclError:
             pass
+
+        base_font = ("맑은 고딕", 10)
+        style.configure(".", font=base_font)
+        style.configure("TNotebook.Tab", font=base_font, padding=(14, 7))
 
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill="both", expand=True, padx=8, pady=8)
@@ -63,7 +68,7 @@ class ToolsHub:
     def _create_tab(self, title):
         tab = ttk.Frame(self.notebook)
         self.notebook.add(tab, text=title)
-        ttk.Label(tab, text="도구를 불러오는 중입니다...", foreground="gray").pack(pady=24)
+        ttk.Label(tab, text="도구를 불러오는 중입니다...", foreground="gray").pack(expand=True)
         return tab
 
     def _load_current_tab(self):
